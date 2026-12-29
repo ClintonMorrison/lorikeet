@@ -1,5 +1,5 @@
 import React from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate } from 'react-router';
 import { Helmet } from "react-helmet-async";
 import _ from 'lodash';
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { withRouter } from '../utils/withRouter';
 
 import './Navigation.scss';

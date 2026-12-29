@@ -9,14 +9,14 @@
     "dayjs": "^1.11.13",
     "lodash": "^4.17.21",
     "materialize-css": "^1.0.0-rc.2",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-google-recaptcha": "^3.1.0",
-    "react-helmet-async": "^2.0.5",
-    "react-router-dom": "^6.28.0",
+    "react-helmet-async": "^3.2.0",
+    "react-router": "^7.18.8",
     "react-scripts": "^5.0.1",
     "sass": "^1.83.0",
-    "uuid": "^11.0.0"
+    "uuid": "^14.0.3"
   },
   "scripts": {
     "start": "react-scripts start",
@@ -26,6 +26,11 @@
   },
   "eslintConfig": {
     "extends": "react-app"
+  },
+  "jest": {
+    "transformIgnorePatterns": [
+      "/node_modules/(?!uuid/)"
+    ]
   },
   "browserslist": {
     "production": [

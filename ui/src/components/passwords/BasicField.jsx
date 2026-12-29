@@ -2,7 +2,7 @@ import React from 'react';
 
 import './BasicField.scss';
 
-export default function BasicField({ title, value, className, children }) {
+export default function BasicField({ title, value, className = '', children }) {
   if (!value) {
     return null;
   }
@@ -14,7 +14,3 @@ export default function BasicField({ title, value, className, children }) {
     </div>
   );
 }
-
-BasicField.defaultProps = {
-  className: ""
-};

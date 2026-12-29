@@ -53,4 +53,6 @@ CI=true npm test
 
 - Go: `govulncheck ./...`. Findings come from the Go toolchain itself, so fix them by bumping the version in both `go.mod` and `Dockerfile`.
 - npm: `npm audit` in `ui/`. Don't run `npm audit fix --force`; it breaks `react-scripts`.
+- Keep `sass` on 1.x. Materialize's styles don't compile with Sass 2, and installing it only hides this: npm keeps a second 1.x copy for `react-scripts`.
+- Change npm packages with the Node version in `.nvmrc`. A newer npm can write a lockfile that `npm ci` rejects.
 - Don't load scripts from CDNs: anything running in the page can read decrypted passwords. Install them with npm and bundle them. reCAPTCHA is the one exception.
