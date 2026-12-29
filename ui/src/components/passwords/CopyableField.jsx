@@ -16,7 +16,8 @@ export default class CopyableField extends React.Component {
   componentDidMount() {
     this.clipboard = new ClipboardJS(`#${this.id}`);
     this.clipboard.on('success', () => {
-      window.M.toast({html: `${checkIcon}${this.props.successMessage}`, classes: 'copy-success' });
+      // Escaped because toast renders HTML, and the message includes the item's title
+      window.M.toast({html: `${checkIcon}${_.escape(this.props.successMessage)}`, classes: 'copy-success' });
       if (this.props.onCopy) {
         this.props.onCopy();
       }
