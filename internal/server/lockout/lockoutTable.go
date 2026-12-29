@@ -1,6 +1,7 @@
 package lockout
 
 import (
+	"net/netip"
 	"sync"
 	"time"
 )
@@ -20,7 +21,24 @@ func NewTable() *Table {
 		errorTimesByUser: make(map[string][]time.Time, 0)}
 }
 
+// ipKey groups IPv6 addresses by /64 network. One client usually controls a whole /64,
+// so could otherwise avoid lockout by switching address.
+func ipKey(ip string) string {
+	addr, err := netip.ParseAddr(ip)
+	if err != nil || !addr.Is6() {
+		return ip
+	}
+
+	network, err := addr.Prefix(64)
+	if err != nil {
+		return ip
+	}
+
+	return network.String()
+}
+
 func (l *Table) ShouldAllow(ip string, username string) bool {
+	ip = ipKey(ip)
 	l.purgeErrors(ip, username)
 
 	l.mux.RLock()
@@ -37,6 +55,7 @@ func (l *Table) ShouldAllow(ip string, username string) bool {
 }
 
 func (l *Table) LogFailure(ip string, username string) {
+	ip = ipKey(ip)
 	t := time.Now()
 
 	l.mux.Lock()
