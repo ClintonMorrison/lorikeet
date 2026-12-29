@@ -1,10 +1,17 @@
 import React from 'react';
 
 export default class TextArea extends React.Component {
+  constructor(props) {
+    super(props);
+    this.ref = React.createRef();
+  }
+
   componentDidMount() {
     setTimeout(() => {
       window.M.updateTextFields();
-      window.M.textareaAutoResize(window.$('textarea'))
+      if (this.ref.current) {
+        window.M.textareaAutoResize(this.ref.current);
+      }
     }, 0);
   }
 
@@ -24,6 +31,7 @@ export default class TextArea extends React.Component {
         {icon && (<i className="material-icons prefix">{icon}</i>)}
         <textarea
           id={id}
+          ref={this.ref}
           className={`materialize-textarea ${error ? 'invalid' : ''}`}
           value={value}
           onChange={(e) => onChange(e.target.value)} />

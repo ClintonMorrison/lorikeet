@@ -1,5 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import 'materialize-css'; // sets window.M
 import './index.css';
 import App from './App';
 import * as serviceWorker from './serviceWorker';
