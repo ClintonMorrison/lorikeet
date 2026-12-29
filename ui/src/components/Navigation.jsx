@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { withRouter } from '../utils/withRouter';
 
 import './Navigation.scss';
 
@@ -65,4 +66,5 @@ export class Navigation extends React.Component {
   }
 }
 
-export default Navigation;
+// withRouter re-renders this when the page changes, which updates the links and closes the mobile menu
+export default withRouter(Navigation);
