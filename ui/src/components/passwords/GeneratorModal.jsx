@@ -1,4 +1,5 @@
 import React from 'react';
+import { generatePassword } from '../../utils/generatePassword';
 
 export default class Modal extends React.Component {
   constructor(props) {
@@ -22,25 +23,11 @@ export default class Modal extends React.Component {
   handleGenerate(e) {
     e.preventDefault();
 
-    const letters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
-    const numeric = '0123456789';
-    const punctuation = '!@%^&*_+~:;?,.-=';
-    let password = "";
-
-    while (password.length < this.state.passwordLength) {
-      let letterIndex = Math.floor(letters.length * Math.random());
-      password += letters[letterIndex];
-
-      if (this.state.includeNumbers) {
-        let numberIndex = Math.floor(numeric.length * Math.random());
-        password += numeric[numberIndex];
-      }
-
-      if (this.state.includeSymbols) {
-        let puncIndex = Math.floor(punctuation.length * Math.random());
-        password += punctuation[puncIndex];
-      }
-    }
+    const password = generatePassword({
+      length: Number(this.state.passwordLength),
+      includeNumbers: this.state.includeNumbers,
+      includeSymbols: this.state.includeSymbols,
+    });
 
     this.props.onPasswordGenerated(password);
   }
