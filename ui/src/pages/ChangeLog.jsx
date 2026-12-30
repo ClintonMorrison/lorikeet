@@ -11,6 +11,14 @@ export default class ChangeLog extends React.Component {
 
         <h1>Change Log</h1>
 
+        <h2>Wednesday, Dec 30, 2026</h2>
+        <ul className="browser-default">
+          <li>generated passwords are more secure, and exactly the length you choose</li>
+          <li>security improvements</li>
+          <li>fixed menu links not updating after logging in or out</li>
+          <li>fixed mobile menu staying open after choosing a page</li>
+        </ul>
+
         <h2>Saturday, Nov 26, 2023</h2>
         <ul className="browser-default">
           <li>update homepage images</li>
